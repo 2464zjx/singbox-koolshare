@@ -1,5 +1,9 @@
 # singbox for Koolshare（RT-AX86U Pro 专版）
 
+> **AI 生成声明：** 项目发起者不具备编程能力，也没有亲手编写本项目的任何一行代码。除明确标注的第三方材料外，项目新增代码、测试和文档均由 OpenAI Codex（GPT-5 系列模型）生成。本项目不提供任何担保，使用前请阅读完整的[《AI 生成声明与免责声明》](DISCLAIMER.zh-CN.md)。
+
+> **欢迎 Fork：** 欢迎社区审查 AI 生成的代码、提交 Issue 或 Pull Request、修复缺陷、补充测试，以及在清楚标记实际支持范围的前提下适配其他机型。
+
 这是一个可由 Koolshare 软件中心离线安装的 sing-box 插件。首版只面向下面这套已经确认的环境：
 
 - 路由器：ASUS RT-AX86U_PRO
