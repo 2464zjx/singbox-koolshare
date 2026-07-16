@@ -1,0 +1,16 @@
+#!/bin/sh
+
+case "${1:-}" in
+    check)
+        if [ "${MOCK_CONFIG_FAIL:-0}" = 1 ]; then
+            printf 'sensitive-node-password-for-test\n' >&2
+            exit 1
+        fi
+        ;;
+    run)
+        : >> "${SB_CORE_LOG:?SB_CORE_LOG is required}"
+        printf 'core-start\n' >> "${MOCK_EVENTS:?MOCK_EVENTS is required}"
+        exec "${MOCK_CORE_EXEC:?MOCK_CORE_EXEC is required}" 60
+        ;;
+    *) exit 2 ;;
+esac

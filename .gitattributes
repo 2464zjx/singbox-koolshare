@@ -1,0 +1,17 @@
+* text=auto eol=lf
+
+*.sh text eol=lf
+*.py text eol=lf
+*.go text eol=lf
+*.js text eol=lf
+*.asp text eol=lf
+*.md text eol=lf
+*.txt text eol=lf
+*.json text eol=lf
+*.csv text eol=lf
+
+plugin/singbox/bin/* -text
+*.png -text
+*.srs -text
+*.zip -text
+*.gz -text

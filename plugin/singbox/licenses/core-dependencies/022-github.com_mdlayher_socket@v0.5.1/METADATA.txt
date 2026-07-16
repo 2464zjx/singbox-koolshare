@@ -1,0 +1,5 @@
+Module: github.com/mdlayher/socket
+Version: v0.5.1
+Go sum: h1:VZaqt6RkGkt2OE9l3GcC6nZkqD3xKeQLyfleW/uBcos=
+Source directory: modules/022-github.com_mdlayher_socket@v0.5.1
+Source proxy: https://proxy.golang.org/github.com/mdlayher/socket/@v/v0.5.1.zip

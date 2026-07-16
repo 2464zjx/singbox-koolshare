@@ -1,0 +1,36 @@
+#!/bin/sh
+set -u
+
+: "${MOCK_STATE:?MOCK_STATE is required}"
+MOCK_LOG=${MOCK_LOG:-${MOCK_STATE}/commands.log}
+rule_file=${MOCK_STATE}/ip.rule
+route_file=${MOCK_STATE}/ip.route
+: >> "${rule_file}"
+: >> "${route_file}"
+printf 'ip %s\n' "$*" >> "${MOCK_LOG}"
+
+case "${1:-}:${2:-}" in
+    rule:show)
+        [ ! -s "${rule_file}" ] || printf '11233: from all fwmark 0x40000000/0x40000000 lookup 233\n'
+        ;;
+    rule:add)
+        [ ! -s "${rule_file}" ] || exit 2
+        printf '%s\n' "$*" > "${rule_file}"
+        ;;
+    rule:del)
+        [ -s "${rule_file}" ] || exit 2
+        : > "${rule_file}"
+        ;;
+    route:show)
+        [ ! -s "${route_file}" ] || printf 'local default dev lo scope host\n'
+        ;;
+    route:add)
+        [ ! -s "${route_file}" ] || exit 2
+        printf '%s\n' "$*" > "${route_file}"
+        ;;
+    route:del)
+        [ -s "${route_file}" ] || exit 2
+        : > "${route_file}"
+        ;;
+    *) exit 2 ;;
+esac

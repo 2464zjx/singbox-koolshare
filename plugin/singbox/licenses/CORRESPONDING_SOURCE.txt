@@ -1,0 +1,17 @@
+The complete corresponding source for the bundled sing-box core is delivered alongside this package as:
+
+  sing-box-1.13.14-corresponding-source.tar.gz
+
+Archive SHA-256:
+  fed11df9b0dcf1e908b53d915f89ba48cce1e1cd3cd773281a8d8643cc9d96e4
+
+Bundled core SHA-256:
+  1db8e8e8815ae97a1a67bf284d223466c72fe73315f238ef211bb6d87781c3b8
+
+Upstream release and exact source commit:
+  https://github.com/SagerNet/sing-box/releases/tag/v1.13.14
+  25a600db24f7680ad9806ce5427bd0ab8afe1114
+
+The archive contains the exact sing-box Git tree, complete source archives and extracted trees for all 53 modules reported by `go version -m -json`, an offline Go module proxy, Go 1.26.5 LICENSE/PATENTS, build scripts, checksums, dependency lock data, and a CycloneDX SBOM. The build scripts reproduce the bundled binary byte for byte without network access.
+
+The source of the bundled singbox-sub helper is in tools/subconv/ in the project source archive delivered alongside the package.

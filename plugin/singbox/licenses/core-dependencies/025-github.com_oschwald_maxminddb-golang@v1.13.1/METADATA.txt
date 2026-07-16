@@ -1,0 +1,5 @@
+Module: github.com/oschwald/maxminddb-golang
+Version: v1.13.1
+Go sum: h1:G3wwjdN9JmIK2o/ermkHM+98oX5fS+k5MbwsmL4MRQE=
+Source directory: modules/025-github.com_oschwald_maxminddb-golang@v1.13.1
+Source proxy: https://proxy.golang.org/github.com/oschwald/maxminddb-golang/@v/v1.13.1.zip

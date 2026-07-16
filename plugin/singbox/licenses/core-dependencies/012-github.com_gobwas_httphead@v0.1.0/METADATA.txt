@@ -1,0 +1,5 @@
+Module: github.com/gobwas/httphead
+Version: v0.1.0
+Go sum: h1:exrUm0f4YX0L7EBwZHuCF4GDp8aJfVeBrlLQrs6NqWU=
+Source directory: modules/012-github.com_gobwas_httphead@v0.1.0
+Source proxy: https://proxy.golang.org/github.com/gobwas/httphead/@v/v0.1.0.zip

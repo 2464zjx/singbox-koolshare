@@ -1,0 +1,5 @@
+Module: github.com/database64128/tfo-go/v2
+Version: v2.3.2
+Go sum: h1:UhZMKiMq3swZGUiETkLBDzQnZBPSAeBMClpJGlnJ5Fw=
+Source directory: modules/007-github.com_database64128_tfo-go_v2@v2.3.2
+Source proxy: https://proxy.golang.org/github.com/database64128/tfo-go/v2/@v/v2.3.2.zip

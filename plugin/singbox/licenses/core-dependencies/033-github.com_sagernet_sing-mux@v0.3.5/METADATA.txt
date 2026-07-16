@@ -1,0 +1,5 @@
+Module: github.com/sagernet/sing-mux
+Version: v0.3.5
+Go sum: h1:RHnhVEc+SFqkrK4xMygYjDwwLhzp2Bj3lztSukONfhI=
+Source directory: modules/033-github.com_sagernet_sing-mux@v0.3.5
+Source proxy: https://proxy.golang.org/github.com/sagernet/sing-mux/@v/v0.3.5.zip

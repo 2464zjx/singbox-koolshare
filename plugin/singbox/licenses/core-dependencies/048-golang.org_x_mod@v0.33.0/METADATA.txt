@@ -1,0 +1,5 @@
+Module: golang.org/x/mod
+Version: v0.33.0
+Go sum: h1:tHFzIWbBifEmbwtGz65eaWyGiGZatSrT9prnU8DbVL8=
+Source directory: modules/048-golang.org_x_mod@v0.33.0
+Source proxy: https://proxy.golang.org/golang.org/x/mod/@v/v0.33.0.zip

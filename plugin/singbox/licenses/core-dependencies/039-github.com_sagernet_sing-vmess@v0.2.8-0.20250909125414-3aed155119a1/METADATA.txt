@@ -1,0 +1,5 @@
+Module: github.com/sagernet/sing-vmess
+Version: v0.2.8-0.20250909125414-3aed155119a1
+Go sum: h1:aSwUNYUkVyVvdmBSufR8/nRFonwJeKSIROxHcm5br9o=
+Source directory: modules/039-github.com_sagernet_sing-vmess@v0.2.8-0.20250909125414-3aed155119a1
+Source proxy: https://proxy.golang.org/github.com/sagernet/sing-vmess/@v/v0.2.8-0.20250909125414-3aed155119a1.zip

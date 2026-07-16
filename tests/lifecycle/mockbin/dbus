@@ -1,0 +1,15 @@
+#!/bin/sh
+
+case "${1:-}:${2:-}" in
+    get:singbox_enable) printf '%s\n' "${MOCK_DBUS_ENABLE:-0}" ;;
+    get:singbox_udp_enable) printf '%s\n' "${MOCK_DBUS_UDP:-0}" ;;
+    get:singbox_mode) printf '%s\n' "${MOCK_DBUS_MODE:-global}" ;;
+    get:singbox_applied_udp_enable) printf '%s\n' "${MOCK_DBUS_APPLIED_UDP:-${MOCK_DBUS_UDP:-0}}" ;;
+    get:singbox_applied_mode) printf '%s\n' "${MOCK_DBUS_APPLIED_MODE:-${MOCK_DBUS_MODE:-global}}" ;;
+    get:singbox_runtime_status) sed -n '1p' "${MOCK_STATE}/dbus.runtime_status" 2>/dev/null ;;
+    get:singbox_last_error) sed -n '1p' "${MOCK_STATE}/dbus.last_error" 2>/dev/null ;;
+    get:ss_basic_enable|get:merlinclash_enable|get:koolproxy_enable) printf '0\n' ;;
+    set:singbox_runtime_status=*) printf '%s\n' "${2#singbox_runtime_status=}" > "${MOCK_STATE}/dbus.runtime_status" ;;
+    set:singbox_last_error=*) printf '%s\n' "${2#singbox_last_error=}" > "${MOCK_STATE}/dbus.last_error" ;;
+    *) exit 1 ;;
+esac

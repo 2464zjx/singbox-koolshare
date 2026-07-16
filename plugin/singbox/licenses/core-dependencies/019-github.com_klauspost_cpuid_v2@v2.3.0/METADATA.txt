@@ -1,0 +1,5 @@
+Module: github.com/klauspost/cpuid/v2
+Version: v2.3.0
+Go sum: h1:S4CRMLnYUhGeDFDqkGriYKdfoFlDnMtqTiI/sFzhA9Y=
+Source directory: modules/019-github.com_klauspost_cpuid_v2@v2.3.0
+Source proxy: https://proxy.golang.org/github.com/klauspost/cpuid/v2/@v/v2.3.0.zip

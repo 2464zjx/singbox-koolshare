@@ -1,0 +1,5 @@
+Module: github.com/sagernet/sing-shadowtls
+Version: v0.2.1-0.20250503051639-fcd445d33c11
+Go sum: h1:tK+75l64tm9WvEFrYRE1t0YxoFdWQqw/h7Uhzj0vJ+w=
+Source directory: modules/037-github.com_sagernet_sing-shadowtls@v0.2.1-0.20250503051639-fcd445d33c11
+Source proxy: https://proxy.golang.org/github.com/sagernet/sing-shadowtls/@v/v0.2.1-0.20250503051639-fcd445d33c11.zip

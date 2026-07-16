@@ -1,0 +1,15 @@
+UNOFFICIAL COMMUNITY PROJECT
+
+This Koolshare plugin is an independent community project. It is not
+affiliated with, endorsed by, sponsored by, or an official release of the
+sing-box or SagerNet projects.
+
+The bundled core is built without source modifications from the pinned
+sing-box v1.13.14 source solely to provide the proxy engine described by this
+plugin. The plugin UI, lifecycle integration, subscription helper, and shield
+network icon are original project work. The icon does not use upstream
+sing-box artwork or branding.
+
+"sing-box" is used only to identify the compatible upstream engine. Upstream
+copyright and license terms are preserved in LICENSE-sing-box and the
+corresponding source materials delivered beside the offline package.

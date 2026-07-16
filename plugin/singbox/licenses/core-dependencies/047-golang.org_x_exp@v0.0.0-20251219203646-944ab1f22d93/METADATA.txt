@@ -1,0 +1,5 @@
+Module: golang.org/x/exp
+Version: v0.0.0-20251219203646-944ab1f22d93
+Go sum: h1:fQsdNF2N+/YewlRZiricy4P1iimyPKZ/xwniHj8Q2a0=
+Source directory: modules/047-golang.org_x_exp@v0.0.0-20251219203646-944ab1f22d93
+Source proxy: https://proxy.golang.org/golang.org/x/exp/@v/v0.0.0-20251219203646-944ab1f22d93.zip

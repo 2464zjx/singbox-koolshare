@@ -1,0 +1,5 @@
+Module: github.com/go-chi/chi/v5
+Version: v5.2.5
+Go sum: h1:Eg4myHZBjyvJmAFjFvWgrqDTXFyOzjj7YIm3L3mu6Ug=
+Source directory: modules/010-github.com_go-chi_chi_v5@v5.2.5
+Source proxy: https://proxy.golang.org/github.com/go-chi/chi/v5/@v/v5.2.5.zip

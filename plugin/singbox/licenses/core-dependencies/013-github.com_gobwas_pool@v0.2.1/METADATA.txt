@@ -1,0 +1,5 @@
+Module: github.com/gobwas/pool
+Version: v0.2.1
+Go sum: h1:xfeeEhW7pwmX8nuLVlqbzVc7udMDrwetjEv+TZIz1og=
+Source directory: modules/013-github.com_gobwas_pool@v0.2.1
+Source proxy: https://proxy.golang.org/github.com/gobwas/pool/@v/v0.2.1.zip

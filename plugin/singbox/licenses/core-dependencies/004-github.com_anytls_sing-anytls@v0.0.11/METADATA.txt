@@ -1,0 +1,5 @@
+Module: github.com/anytls/sing-anytls
+Version: v0.0.11
+Go sum: h1:w8e9Uj1oP3m4zxkyZDewPk0EcQbvVxb7Nn+rapEx4fc=
+Source directory: modules/004-github.com_anytls_sing-anytls@v0.0.11
+Source proxy: https://proxy.golang.org/github.com/anytls/sing-anytls/@v/v0.0.11.zip

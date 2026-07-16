@@ -1,0 +1,5 @@
+Module: golang.org/x/sys
+Version: v0.41.0
+Go sum: h1:Ivj+2Cp/ylzLiEU89QhWblYnOE9zerudt9Ftecq2C6k=
+Source directory: modules/051-golang.org_x_sys@v0.41.0
+Source proxy: https://proxy.golang.org/golang.org/x/sys/@v/v0.41.0.zip

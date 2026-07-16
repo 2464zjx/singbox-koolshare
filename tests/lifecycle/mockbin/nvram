@@ -1,0 +1,12 @@
+#!/bin/sh
+
+[ "${1:-}" = get ] || exit 1
+case "${2:-}" in
+    productid) printf '%s\n' "${MOCK_NVRAM_PRODUCTID:-RT-AX86U_PRO}" ;;
+    firmver) printf '%s\n' "${MOCK_NVRAM_FIRMVER:-3.0.0.6}" ;;
+    buildno) printf '%s\n' "${MOCK_NVRAM_BUILDNO:-102.7}" ;;
+    extendno) printf '%s\n' "${MOCK_NVRAM_EXTENDNO:-2}" ;;
+    lan_ifname) printf '%s\n' "${MOCK_NVRAM_LAN_IFNAME:-br0}" ;;
+    lan_ipaddr) printf '%s\n' "${MOCK_NVRAM_LAN_IPADDR:-192.168.50.1}" ;;
+    *) exit 1 ;;
+esac

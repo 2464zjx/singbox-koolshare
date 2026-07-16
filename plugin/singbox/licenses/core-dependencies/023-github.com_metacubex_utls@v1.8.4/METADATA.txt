@@ -1,0 +1,5 @@
+Module: github.com/metacubex/utls
+Version: v1.8.4
+Go sum: h1:HmL9nUApDdWSkgUyodfwF6hSjtiwCGGdyhaSpEejKpg=
+Source directory: modules/023-github.com_metacubex_utls@v1.8.4
+Source proxy: https://proxy.golang.org/github.com/metacubex/utls/@v/v1.8.4.zip

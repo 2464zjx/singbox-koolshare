@@ -1,0 +1,5 @@
+Module: github.com/sagernet/quic-go
+Version: v0.59.0-sing-box-mod.4
+Go sum: h1:6qvrUW79S+CrPwWz6cMePXohgjHoKxLo3c+MDhNwc3o=
+Source directory: modules/031-github.com_sagernet_quic-go@v0.59.0-sing-box-mod.4
+Source proxy: https://proxy.golang.org/github.com/sagernet/quic-go/@v/v0.59.0-sing-box-mod.4.zip

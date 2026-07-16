@@ -1,0 +1,2 @@
+# Only needed to regenerate plugin/singbox/res/icon-singbox.png.
+Pillow==12.2.0

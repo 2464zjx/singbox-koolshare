@@ -1,0 +1,5 @@
+Module: github.com/quic-go/qpack
+Version: v0.6.0
+Go sum: h1:g7W+BMYynC1LbYLSqRt8PBg5Tgwxn214ZZR34VIOjz8=
+Source directory: modules/026-github.com_quic-go_qpack@v0.6.0
+Source proxy: https://proxy.golang.org/github.com/quic-go/qpack/@v/v0.6.0.zip

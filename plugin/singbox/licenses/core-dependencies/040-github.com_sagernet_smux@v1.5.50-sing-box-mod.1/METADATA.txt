@@ -1,0 +1,5 @@
+Module: github.com/sagernet/smux
+Version: v1.5.50-sing-box-mod.1
+Go sum: h1:XkJcivBC9V4wBjiGXIXZ229aZCU1hzcbp6kSkkyQ478=
+Source directory: modules/040-github.com_sagernet_smux@v1.5.50-sing-box-mod.1
+Source proxy: https://proxy.golang.org/github.com/sagernet/smux/@v/v1.5.50-sing-box-mod.1.zip

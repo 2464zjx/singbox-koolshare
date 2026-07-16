@@ -1,0 +1,5 @@
+Module: github.com/sagernet/bbolt
+Version: v0.0.0-20231014093535-ea5cb2fe9f0a
+Go sum: h1:+NkI2670SQpQWvkkD2QgdTuzQG263YZ+2emfpeyGqW0=
+Source directory: modules/027-github.com_sagernet_bbolt@v0.0.0-20231014093535-ea5cb2fe9f0a
+Source proxy: https://proxy.golang.org/github.com/sagernet/bbolt/@v/v0.0.0-20231014093535-ea5cb2fe9f0a.zip

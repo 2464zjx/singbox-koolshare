@@ -1,0 +1,5 @@
+Module: github.com/sagernet/netlink
+Version: v0.0.0-20240612041022-b9a21c07ac6a
+Go sum: h1:ObwtHN2VpqE0ZNjr6sGeT00J8uU7JF4cNUdb44/Duis=
+Source directory: modules/029-github.com_sagernet_netlink@v0.0.0-20240612041022-b9a21c07ac6a
+Source proxy: https://proxy.golang.org/github.com/sagernet/netlink/@v/v0.0.0-20240612041022-b9a21c07ac6a.zip

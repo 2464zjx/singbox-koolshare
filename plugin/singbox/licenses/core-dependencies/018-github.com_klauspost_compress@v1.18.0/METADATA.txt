@@ -1,0 +1,5 @@
+Module: github.com/klauspost/compress
+Version: v1.18.0
+Go sum: h1:c/Cqfb0r+Yi+JtIEq73FWXVkRonBlf0CRNYc8Zttxdo=
+Source directory: modules/018-github.com_klauspost_compress@v1.18.0
+Source proxy: https://proxy.golang.org/github.com/klauspost/compress/@v/v1.18.0.zip

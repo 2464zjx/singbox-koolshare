@@ -1,0 +1,5 @@
+Module: github.com/godbus/dbus/v5
+Version: v5.2.2
+Go sum: h1:TUR3TgtSVDmjiXOgAAyaZbYmIeP3DPkld3jgKGV8mXQ=
+Source directory: modules/014-github.com_godbus_dbus_v5@v5.2.2
+Source proxy: https://proxy.golang.org/github.com/godbus/dbus/v5/@v/v5.2.2.zip

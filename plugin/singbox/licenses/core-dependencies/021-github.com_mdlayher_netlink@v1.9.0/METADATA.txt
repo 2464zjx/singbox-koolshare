@@ -1,0 +1,5 @@
+Module: github.com/mdlayher/netlink
+Version: v1.9.0
+Go sum: h1:G8+GLq2x3v4D4MVIqDdNUhTUC7TKiCy/6MDkmItfKco=
+Source directory: modules/021-github.com_mdlayher_netlink@v1.9.0
+Source proxy: https://proxy.golang.org/github.com/mdlayher/netlink/@v/v1.9.0.zip

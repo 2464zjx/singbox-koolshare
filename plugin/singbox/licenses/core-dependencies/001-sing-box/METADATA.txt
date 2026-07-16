@@ -1,0 +1,4 @@
+Module: github.com/sagernet/sing-box
+Version: v1.13.14
+Commit: 25a600db24f7680ad9806ce5427bd0ab8afe1114
+Source: https://github.com/SagerNet/sing-box/tree/25a600db24f7680ad9806ce5427bd0ab8afe1114

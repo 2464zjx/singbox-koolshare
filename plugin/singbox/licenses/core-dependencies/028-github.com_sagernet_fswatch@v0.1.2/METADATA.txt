@@ -1,0 +1,5 @@
+Module: github.com/sagernet/fswatch
+Version: v0.1.2
+Go sum: h1:/TT7k4mkce1qFPxamLO842WjqBgbTBiXP2mlUjp9PFk=
+Source directory: modules/028-github.com_sagernet_fswatch@v0.1.2
+Source proxy: https://proxy.golang.org/github.com/sagernet/fswatch/@v/v0.1.2.zip

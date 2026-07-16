@@ -1,0 +1,5 @@
+Module: golang.org/x/net
+Version: v0.50.0
+Go sum: h1:ucWh9eiCGyDR3vtzso0WMQinm2Dnt8cFMuQa9K33J60=
+Source directory: modules/049-golang.org_x_net@v0.50.0
+Source proxy: https://proxy.golang.org/golang.org/x/net/@v/v0.50.0.zip

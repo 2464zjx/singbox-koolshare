@@ -1,0 +1,5 @@
+Module: github.com/database64128/netx-go
+Version: v0.1.1
+Go sum: h1:dT5LG7Gs7zFZBthFBbzWE6K8wAHjSNAaK7wCYZT7NzM=
+Source directory: modules/006-github.com_database64128_netx-go@v0.1.1
+Source proxy: https://proxy.golang.org/github.com/database64128/netx-go/@v/v0.1.1.zip

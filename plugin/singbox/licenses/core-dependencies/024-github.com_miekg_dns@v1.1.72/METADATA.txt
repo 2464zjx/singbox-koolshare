@@ -1,0 +1,5 @@
+Module: github.com/miekg/dns
+Version: v1.1.72
+Go sum: h1:vhmr+TF2A3tuoGNkLDFK9zi36F2LS+hKTRW0Uf8kbzI=
+Source directory: modules/024-github.com_miekg_dns@v1.1.72
+Source proxy: https://proxy.golang.org/github.com/miekg/dns/@v/v1.1.72.zip

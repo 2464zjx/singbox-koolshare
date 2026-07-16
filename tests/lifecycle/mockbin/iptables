@@ -1,0 +1,97 @@
+#!/bin/sh
+set -u
+
+: "${MOCK_STATE:?MOCK_STATE is required}"
+MOCK_LOG=${MOCK_LOG:-${MOCK_STATE}/commands.log}
+MOCK_EVENTS=${MOCK_EVENTS:-${MOCK_STATE}/events.log}
+chains=${MOCK_STATE}/iptables.chains
+rules=${MOCK_STATE}/iptables.rules
+: >> "${chains}"
+: >> "${rules}"
+printf 'iptables %s\n' "$*" >> "${MOCK_LOG}"
+
+if [ -s "${MOCK_STATE}/fail.pattern" ]; then
+    fail_pattern=$(sed -n '1p' "${MOCK_STATE}/fail.pattern")
+    case " $* " in
+        *"${fail_pattern}"*)
+            fail_rc=$(sed -n '1p' "${MOCK_STATE}/fail.rc" 2>/dev/null)
+            case "${fail_rc}" in ''|*[!0-9]*) fail_rc=1 ;; esac
+            if [ -e "${MOCK_STATE}/fail.always" ]; then
+                exit "${fail_rc}"
+            fi
+            fail_remaining=$(sed -n '1p' "${MOCK_STATE}/fail.remaining" 2>/dev/null)
+            case "${fail_remaining}" in ''|*[!0-9]*) fail_remaining=0 ;; esac
+            if [ "${fail_remaining}" -gt 0 ]; then
+                printf '%s\n' "$((fail_remaining - 1))" > "${MOCK_STATE}/fail.remaining"
+                exit "${fail_rc}"
+            fi
+            ;;
+    esac
+fi
+
+table=filter
+if [ "${1:-}" = -t ]; then
+    table=$2
+    shift 2
+fi
+
+builtin_chain() {
+    case "$1:$2" in
+        nat:PREROUTING|nat:INPUT|nat:OUTPUT|nat:POSTROUTING|mangle:PREROUTING|mangle:INPUT|mangle:FORWARD|mangle:OUTPUT|mangle:POSTROUTING|filter:INPUT|filter:FORWARD|filter:OUTPUT) return 0 ;;
+        *) return 1 ;;
+    esac
+}
+
+chain_exists() {
+    builtin_chain "$1" "$2" && return 0
+    grep -Fqx "$1|$2" "${chains}"
+}
+
+case "${1:-}" in
+    -nL)
+        chain_exists "${table}" "$2"
+        ;;
+    -S)
+        awk -F '|' -v t="${table}" '$1 == t { printf "-A %s %s\n", $2, $3 }' "${rules}"
+        ;;
+    -N)
+        chain_exists "${table}" "$2" && exit 1
+        printf '%s|%s\n' "${table}" "$2" >> "${chains}"
+        ;;
+    -A|-I|-C|-D)
+        op=$1
+        chain=$2
+        shift 2
+        if [ "${op}" = -I ]; then
+            case "${1:-}" in ''|*[!0-9]*) ;; *) shift ;; esac
+        fi
+        chain_exists "${table}" "${chain}" || exit 1
+        key="${table}|${chain}|$*"
+        case "${op}" in
+            -A) printf '%s\n' "${key}" >> "${rules}" ;;
+            -I)
+                printf '%s\n' "${key}" >> "${rules}"
+                [ "${chain}" != PREROUTING ] || printf 'attach-%s\n' "${table}" >> "${MOCK_EVENTS}"
+                ;;
+            -C) grep -Fqx "${key}" "${rules}" ;;
+            -D)
+                grep -Fqx "${key}" "${rules}" || exit 1
+                awk -v key="${key}" 'BEGIN { removed=0 } { if (!removed && $0 == key) { removed=1; next } print }' "${rules}" > "${rules}.new"
+                mv "${rules}.new" "${rules}"
+                ;;
+        esac
+        ;;
+    -F)
+        chain=$2
+        chain_exists "${table}" "${chain}" || exit 1
+        awk -F '|' -v t="${table}" -v c="${chain}" '!($1 == t && $2 == c)' "${rules}" > "${rules}.new"
+        mv "${rules}.new" "${rules}"
+        ;;
+    -X)
+        chain=$2
+        grep -Fqx "${table}|${chain}" "${chains}" || exit 1
+        awk -F '|' -v t="${table}" -v c="${chain}" '!($1 == t && $2 == c)' "${chains}" > "${chains}.new"
+        mv "${chains}.new" "${chains}"
+        ;;
+    *) exit 2 ;;
+esac

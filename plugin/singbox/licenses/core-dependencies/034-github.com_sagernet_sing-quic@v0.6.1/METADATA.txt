@@ -1,0 +1,5 @@
+Module: github.com/sagernet/sing-quic
+Version: v0.6.1
+Go sum: h1:lx0tcm99wIA1RkyvILNzRSsMy1k7TTQYIhx71E/WBlw=
+Source directory: modules/034-github.com_sagernet_sing-quic@v0.6.1
+Source proxy: https://proxy.golang.org/github.com/sagernet/sing-quic/@v/v0.6.1.zip

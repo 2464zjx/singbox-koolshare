@@ -1,0 +1,5 @@
+Module: golang.org/x/crypto
+Version: v0.48.0
+Go sum: h1:/VRzVqiRSggnhY7gNRxPauEQ5Drw9haKdM0jqfcCFts=
+Source directory: modules/046-golang.org_x_crypto@v0.48.0
+Source proxy: https://proxy.golang.org/golang.org/x/crypto/@v/v0.48.0.zip

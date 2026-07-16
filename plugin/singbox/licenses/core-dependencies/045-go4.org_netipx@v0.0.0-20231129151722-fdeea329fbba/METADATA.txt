@@ -1,0 +1,5 @@
+Module: go4.org/netipx
+Version: v0.0.0-20231129151722-fdeea329fbba
+Go sum: h1:0b9z3AuHCjxk0x/opv64kcgZLBseWJUpBw5I82+2U4M=
+Source directory: modules/045-go4.org_netipx@v0.0.0-20231129151722-fdeea329fbba
+Source proxy: https://proxy.golang.org/go4.org/netipx/@v/v0.0.0-20231129151722-fdeea329fbba.zip

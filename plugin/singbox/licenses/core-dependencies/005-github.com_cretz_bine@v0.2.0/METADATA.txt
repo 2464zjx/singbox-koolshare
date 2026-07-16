@@ -1,0 +1,5 @@
+Module: github.com/cretz/bine
+Version: v0.2.0
+Go sum: h1:8GiDRGlTgz+o8H9DSnsl+5MeBK4HsExxgl6WgzOCuZo=
+Source directory: modules/005-github.com_cretz_bine@v0.2.0
+Source proxy: https://proxy.golang.org/github.com/cretz/bine/@v/v0.2.0.zip

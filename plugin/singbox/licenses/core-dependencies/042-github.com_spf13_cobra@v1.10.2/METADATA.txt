@@ -1,0 +1,5 @@
+Module: github.com/spf13/cobra
+Version: v1.10.2
+Go sum: h1:DMTTonx5m65Ic0GOoRY2c16WCbHxOOw6xxezuLaBpcU=
+Source directory: modules/042-github.com_spf13_cobra@v1.10.2
+Source proxy: https://proxy.golang.org/github.com/spf13/cobra/@v/v1.10.2.zip

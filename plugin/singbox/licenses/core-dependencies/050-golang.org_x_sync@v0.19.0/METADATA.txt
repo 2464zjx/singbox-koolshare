@@ -1,0 +1,5 @@
+Module: golang.org/x/sync
+Version: v0.19.0
+Go sum: h1:vV+1eWNmZ5geRlYjzm2adRgW2/mcpevXNg50YZtPCE4=
+Source directory: modules/050-golang.org_x_sync@v0.19.0
+Source proxy: https://proxy.golang.org/golang.org/x/sync/@v/v0.19.0.zip

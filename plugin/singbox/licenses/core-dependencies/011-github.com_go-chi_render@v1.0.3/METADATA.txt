@@ -1,0 +1,5 @@
+Module: github.com/go-chi/render
+Version: v1.0.3
+Go sum: h1:AsXqd2a1/INaIfUSKq3G5uA8weYx20FOsM7uSoCyyt4=
+Source directory: modules/011-github.com_go-chi_render@v1.0.3
+Source proxy: https://proxy.golang.org/github.com/go-chi/render/@v/v1.0.3.zip

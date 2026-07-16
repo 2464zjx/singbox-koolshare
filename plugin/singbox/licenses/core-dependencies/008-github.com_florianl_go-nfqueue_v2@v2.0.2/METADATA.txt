@@ -1,0 +1,5 @@
+Module: github.com/florianl/go-nfqueue/v2
+Version: v2.0.2
+Go sum: h1:FL5lQTeetgpCvac1TRwSfgaXUn0YSO7WzGvWNIp3JPE=
+Source directory: modules/008-github.com_florianl_go-nfqueue_v2@v2.0.2
+Source proxy: https://proxy.golang.org/github.com/florianl/go-nfqueue/v2/@v/v2.0.2.zip

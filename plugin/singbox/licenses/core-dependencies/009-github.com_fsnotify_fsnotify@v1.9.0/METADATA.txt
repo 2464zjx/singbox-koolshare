@@ -1,0 +1,5 @@
+Module: github.com/fsnotify/fsnotify
+Version: v1.9.0
+Go sum: h1:2Ml+OJNzbYCTzsxtv8vKSFD9PbJjmhYF14k/jKC7S9k=
+Source directory: modules/009-github.com_fsnotify_fsnotify@v1.9.0
+Source proxy: https://proxy.golang.org/github.com/fsnotify/fsnotify/@v/v1.9.0.zip

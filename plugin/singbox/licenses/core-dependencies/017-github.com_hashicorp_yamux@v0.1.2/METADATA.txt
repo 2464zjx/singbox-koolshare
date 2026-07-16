@@ -1,0 +1,5 @@
+Module: github.com/hashicorp/yamux
+Version: v0.1.2
+Go sum: h1:XtB8kyFOyHXYVFnwT5C3+Bdo8gArse7j2AQ0DA0Uey8=
+Source directory: modules/017-github.com_hashicorp_yamux@v0.1.2
+Source proxy: https://proxy.golang.org/github.com/hashicorp/yamux/@v/v0.1.2.zip

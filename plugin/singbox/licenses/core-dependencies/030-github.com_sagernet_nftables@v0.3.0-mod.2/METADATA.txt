@@ -1,0 +1,5 @@
+Module: github.com/sagernet/nftables
+Version: v0.3.0-mod.2
+Go sum: h1:ck2KMU02OxL1eDFgGaWYglMDpoOZ7OHzxje+vW5Q0OQ=
+Source directory: modules/030-github.com_sagernet_nftables@v0.3.0-mod.2
+Source proxy: https://proxy.golang.org/github.com/sagernet/nftables/@v/v0.3.0-mod.2.zip

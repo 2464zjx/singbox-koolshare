@@ -1,0 +1,5 @@
+Module: lukechampine.com/blake3
+Version: v1.3.0
+Go sum: h1:sJ3XhFINmHSrYCgl958hscfIa3bw8x4DqMP3u1YvoYE=
+Source directory: modules/054-lukechampine.com_blake3@v1.3.0
+Source proxy: https://proxy.golang.org/lukechampine.com/blake3/@v/v1.3.0.zip

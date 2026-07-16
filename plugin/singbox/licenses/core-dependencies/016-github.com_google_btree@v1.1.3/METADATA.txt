@@ -1,0 +1,5 @@
+Module: github.com/google/btree
+Version: v1.1.3
+Go sum: h1:CVpQJjYgC4VbzxeGVHfvZrv1ctoYCAI8vbl07Fcxlyg=
+Source directory: modules/016-github.com_google_btree@v1.1.3
+Source proxy: https://proxy.golang.org/github.com/google/btree/@v/v1.1.3.zip

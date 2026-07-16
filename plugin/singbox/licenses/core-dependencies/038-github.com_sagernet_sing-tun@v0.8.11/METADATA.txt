@@ -1,0 +1,5 @@
+Module: github.com/sagernet/sing-tun
+Version: v0.8.11
+Go sum: h1:BFu4+8LNl2JiTQtto5f+5AbkH90qgdoZEAqUbGiEXCg=
+Source directory: modules/038-github.com_sagernet_sing-tun@v0.8.11
+Source proxy: https://proxy.golang.org/github.com/sagernet/sing-tun/@v/v0.8.11.zip

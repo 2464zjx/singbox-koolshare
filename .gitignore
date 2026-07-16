@@ -1,0 +1,18 @@
+# Reproducible build outputs and local caches
+/dist/
+**/__pycache__/
+*.py[cod]
+.pytest_cache/
+
+# Local editor and operating-system state
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Runtime scratch files must never become source artifacts
+*.log
+*.tmp
+*.swp
+.env
+.env.*

@@ -1,0 +1,5 @@
+Module: github.com/logrusorgru/aurora
+Version: v2.0.3+incompatible
+Go sum: h1:tOpm7WcpBTn4fjmVfgpQq0EfczGlG91VSDkswnjF5A8=
+Source directory: modules/020-github.com_logrusorgru_aurora@v2.0.3+incompatible
+Source proxy: https://proxy.golang.org/github.com/logrusorgru/aurora/@v/v2.0.3+incompatible.zip

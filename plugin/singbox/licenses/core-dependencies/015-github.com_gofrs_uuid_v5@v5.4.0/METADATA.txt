@@ -1,0 +1,5 @@
+Module: github.com/gofrs/uuid/v5
+Version: v5.4.0
+Go sum: h1:EfbpCTjqMuGyq5ZJwxqzn3Cbr2d0rUZU7v5ycAk/e/0=
+Source directory: modules/015-github.com_gofrs_uuid_v5@v5.4.0
+Source proxy: https://proxy.golang.org/github.com/gofrs/uuid/v5/@v/v5.4.0.zip

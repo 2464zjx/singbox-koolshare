@@ -1,0 +1,3 @@
+Toolchain: Go
+Version: go1.26.5
+Source: https://go.dev/dl/

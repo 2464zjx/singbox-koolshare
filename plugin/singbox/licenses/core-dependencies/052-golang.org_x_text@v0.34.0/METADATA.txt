@@ -1,0 +1,5 @@
+Module: golang.org/x/text
+Version: v0.34.0
+Go sum: h1:oL/Qq0Kdaqxa1KbNeMKwQq0reLCCaFtqu2eNuSeNHbk=
+Source directory: modules/052-golang.org_x_text@v0.34.0
+Source proxy: https://proxy.golang.org/golang.org/x/text/@v/v0.34.0.zip

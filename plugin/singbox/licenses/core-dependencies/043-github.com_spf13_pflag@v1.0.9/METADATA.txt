@@ -1,0 +1,5 @@
+Module: github.com/spf13/pflag
+Version: v1.0.9
+Go sum: h1:9exaQaMOCwffKiiiYk6/BndUBv+iRViNW+4lEMi0PvY=
+Source directory: modules/043-github.com_spf13_pflag@v1.0.9
+Source proxy: https://proxy.golang.org/github.com/spf13/pflag/@v/v1.0.9.zip

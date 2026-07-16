@@ -1,0 +1,5 @@
+Module: github.com/sagernet/sing-shadowsocks2
+Version: v0.2.1
+Go sum: h1:dWV9OXCeFPuYGHb6IRqlSptVnSzOelnqqs2gQ2/Qioo=
+Source directory: modules/036-github.com_sagernet_sing-shadowsocks2@v0.2.1
+Source proxy: https://proxy.golang.org/github.com/sagernet/sing-shadowsocks2/@v/v0.2.1.zip
