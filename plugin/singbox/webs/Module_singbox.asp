@@ -177,7 +177,7 @@ function loadConfig(refreshNodes) {
 			byId("singbox_log_level").value = level === "debug" || level === "info" || level === "error" ? level : "warn";
 			byId("singbox_auto_update").checked = normalValue(dbus.singbox_auto_update) === "1";
 			byId("singbox_update_hour").value = /^(?:[0-9]|1[0-9]|2[0-3])$/.test(hour) ? hour : "4";
-			setText("singbox_plugin_version", normalValue(dbus.singbox_version) || "0.1.0");
+			setText("singbox_plugin_version", normalValue(dbus.singbox_version) || "0.1.1");
 			configureSecret(1, singboxState.savedUrl1);
 			configureSecret(2, singboxState.savedUrl2);
 			toggleScheduleRow();
@@ -732,7 +732,7 @@ function pollCoreLog() {
 					<table width="760px" border="0" cellpadding="5" cellspacing="0" class="FormTitle">
 						<tr><td bgcolor="#4D595D" valign="top">
 							<div>&nbsp;</div>
-							<div class="formfonttitle">sing-box <span style="font-size:12px;">插件版本：<span id="singbox_plugin_version">0.1.0</span></span></div>
+							<div class="formfonttitle">sing-box <span style="font-size:12px;">插件版本：<span id="singbox_plugin_version">0.1.1</span></span></div>
 							<div style="float:right; width:15px; height:25px; margin-top:-20px;">
 								<img onclick="reload_Soft_Center();" align="right" style="cursor:pointer; position:absolute; margin-left:-30px; margin-top:-25px;" title="返回软件中心" src="/images/backprev.png" onmouseover="this.src='/images/backprevclick.png'" onmouseout="this.src='/images/backprev.png'" alt="返回" />
 							</div>

@@ -8,7 +8,7 @@ import (
 	"strings"
 )
 
-const helperVersion = "0.1.0"
+const helperVersion = "0.1.1"
 
 type stringListFlag []string
 

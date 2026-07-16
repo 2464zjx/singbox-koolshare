@@ -138,8 +138,8 @@ grep -F 'restore_previous_schedule' "${uninstall_script}" >/dev/null || fail "un
 install_suspend_line=$(grep -nF '    ENABLE_SUSPENDED=1' "${install_script}" | sed -n '1s/:.*//p')
 install_disable_line=$(awk -v start="${install_suspend_line}" 'NR > start && index($0, "    dbus set singbox_enable=0") { print NR; exit }' "${install_script}")
 [ "${install_suspend_line}" -lt "${install_disable_line}" ] || fail "installer signal guard must precede enable mutation"
-uninstall_quiesce_line=$(grep -nF '    UNINSTALL_QUIESCED=1' "${uninstall_script}" | sed -n '1s/:.*//p')
-uninstall_disable_line=$(grep -nF '    "${KSROOT}/bin/dbus" set singbox_enable=0' "${uninstall_script}" | sed -n '1s/:.*//p')
+uninstall_quiesce_line=$(grep -n '^UNINSTALL_QUIESCED=1$' "${uninstall_script}" | sed -n '1s/:.*//p')
+uninstall_disable_line=$(grep -n '^"${DBUS}" set singbox_enable=0 ' "${uninstall_script}" | sed -n '1s/:.*//p')
 [ "${uninstall_quiesce_line}" -lt "${uninstall_disable_line}" ] || fail "uninstaller signal guard must precede enable mutation"
 for target_token in RT-AX86U_PRO aarch64 3.0.0.6 102.7 4.19.183
 do

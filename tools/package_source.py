@@ -12,7 +12,7 @@ import tarfile
 
 
 PROJECT_ROOT = Path(__file__).resolve().parents[1]
-PREFIX = "singbox-koolshare-0.1.0-source"
+PREFIX = "singbox-koolshare-0.1.1-source"
 SKIP_PARTS = {".git", "__pycache__", ".pytest_cache", "dist"}
 
 

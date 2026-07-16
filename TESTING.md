@@ -1,4 +1,4 @@
-# Release verification: singbox 0.1.0
+# Release verification: singbox 0.1.1
 
 Verification date: 2026-07-17.
 
@@ -45,13 +45,26 @@ Verification date: 2026-07-17.
 - The sing-box core was rebuilt offline with new empty `GOMODCACHE` and
   `GOCACHE`, `GOSUMDB=off` and only the bundled file `GOPROXY`; the result was
   byte-identical to the release binary.
+- The target RT-AX86U_PRO was inspected over SSH before installation: model,
+  firmware, kernel, architecture, Koolshare 1.9.56, ext4 JFFS layout, writable
+  storage, DBus location and transparent-proxy conflict state matched the
+  installer's requirements. fancyss 3.5.30 was installed but disabled.
+- The packaged archive was uploaded only to `/tmp`, where its SHA-256 and all
+  159 file members matched. The target router executed sing-box 1.13.14 and
+  singbox-sub 0.1.1, accepted a minimal configuration, and parsed all 13 shell
+  files with its own `/bin/sh`; temporary files were removed afterward.
+- An isolated runtime test bound only `127.0.0.1:19090`, loaded the packaged
+  geosite/geoip CN SRS files, and stayed running with 22,736 KiB `VmRSS`, 9
+  threads and 11 open file descriptors. The router had 377,960 KiB available
+  RAM and 1 GiB unused swap before the test. No SINGBOX iptables jump or policy
+  route was created, and the process and all temporary files were removed.
 
 ## Pinned runtime artifacts
 
 | Artifact | Size (bytes) | SHA-256 |
 |---|---:|---|
 | `plugin/singbox/bin/sing-box` | 26,738,814 | `1db8e8e8815ae97a1a67bf284d223466c72fe73315f238ef211bb6d87781c3b8` |
-| `plugin/singbox/bin/singbox-sub` | 2,949,282 | `1409fefd535d131ed9a63ac71a378e8b333e399fa0613a5b46c7c9c90c1ee43e` |
+| `plugin/singbox/bin/singbox-sub` | 2,949,282 | `6ada67ec66b069bf8e2293761622c575b2a08f1c63c33bae7e47526275e05183` |
 | `plugin/singbox/rules/geoip-cn.srs` | 33,920 | `bc1a9eb66f9c6a0fe9fc5300cf5b5e885e0f9eadd7213b085b767a95d6af3d2a` |
 | `plugin/singbox/rules/geosite-cn.srs` | 53,669 | `41e7997ca834deb004217894b3e2c2943b590adf2811cb77e443e775b20c2ec9` |
 | `plugin/singbox/rules/geoip-cn.txt` | 87,822 | `650b9ff3a5cdafdac7ffc21174e2a4959c19f73f409557eb76320e8f738b22c1` |
@@ -62,7 +75,7 @@ Final package and project-source archive hashes are recorded in the release
 directory's `SHA256SUMS.txt` because documentation-only changes alter the
 project-source archive during release assembly.
 
-## Not yet validated on hardware
+## Hardware checks still pending
 
 - Actual Koolshare upload/install, upgrade and uninstall on the user's router.
 - Real RT-AX86U_PRO traffic across its Broadcom acceleration path, WAN renew,
