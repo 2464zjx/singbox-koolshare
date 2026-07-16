@@ -15,7 +15,7 @@ import tarfile
 PROJECT_ROOT = Path(__file__).resolve().parents[1]
 WORKSPACE_ROOT = PROJECT_ROOT.parents[1]
 EXPECTED_OUTPUT = WORKSPACE_ROOT / "outputs"
-SOURCE_DIR_NAME = "singbox-koolshare-0.1.0-source"
+SOURCE_DIR_NAME = "singbox-koolshare-0.1.1-source"
 SKIP_DIRS = {".git", "__pycache__", ".pytest_cache", "dist"}
 
 

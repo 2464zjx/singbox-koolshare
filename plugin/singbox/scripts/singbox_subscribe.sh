@@ -133,7 +133,7 @@ download_subscription() {
             ulimit -f 4096 >/dev/null 2>&1 || true
             "${CURL}" -fsSL --proto '=http,https' --proto-redir "${sb_redirect_proto}" \
                 --connect-timeout 15 --max-time 120 --max-redirs 5 --retry 2 \
-                -A "singbox-koolshare/0.1.0" -o "${sb_download_output}" "${sb_download_url}"
+                -A "singbox-koolshare/0.1.1" -o "${sb_download_output}" "${sb_download_url}"
         ) >/dev/null 2>&1; then
             rm -f "${sb_download_output}" 2>/dev/null
             return 1

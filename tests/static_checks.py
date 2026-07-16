@@ -125,6 +125,17 @@ def main() -> None:
         fail("scheduled subscription updates are not serialized with WebUI actions")
     if "remove sbx_sub_url_1" not in uninstall or "remove sbx_sub_url_2" not in uninstall:
         fail("uninstaller does not remove private subscription URL keys")
+    for token in ["DBUS=$(pick_exec", '"${KSROOT}/bin/dbus"', "/usr/bin/dbus", "/bin/dbus"]:
+        if token not in uninstall:
+            fail(f"uninstaller does not resolve the target firmware DBus fallback: {token}")
+    if '"${KSROOT}/bin/dbus" set ' in uninstall or '"${KSROOT}/bin/dbus" get ' in uninstall:
+        fail("uninstaller bypasses the resolved DBus backend")
+    if '"${DBUS}" set singbox_enable=0' not in uninstall:
+        fail("uninstaller does not quiesce through the resolved DBus backend")
+    if uninstall.index("[ -x \"${DBUS:-}\" ] || refuse_uninstall") > uninstall.index(
+        "acquire_action_lock || refuse_uninstall"
+    ):
+        fail("uninstaller validates DBus only after changing action state")
     if "INNER_RESPONSE" not in status or "s/\\\\/\\\\\\\\/g; s/\"/\\\\\"/g" not in status:
         fail("status JSON is not escaped for the rogsoft /_resp wrapper")
     if "dnsmasq" in combined or "resolv.conf" in combined:

@@ -38,7 +38,7 @@ tar -czf ../singbox.tar.gz singbox
 ## 项目源码归档
 
 ```powershell
-python tools/package_source.py --output dist/singbox-koolshare-0.1.0-source.tar.gz
+python tools/package_source.py --output dist/singbox-koolshare-0.1.1-source.tar.gz
 ```
 
 该归档包含插件的全部 Shell、ASP/JavaScript、Go、Python、测试、可编辑规则来源、vendor、许可和构建工具；不包含可重新生成的 `dist` 与缓存目录。sing-box 核心的所有链接依赖源码另见对应源码归档。

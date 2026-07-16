@@ -51,7 +51,7 @@ EXECUTABLE_PREFIXES = ("singbox/bin/", "singbox/init.d/", "singbox/scripts/")
 TEXT_SUFFIXES = (".sh", ".asp", ".txt")
 PINNED_SHA256 = {
     "singbox/bin/sing-box": "1db8e8e8815ae97a1a67bf284d223466c72fe73315f238ef211bb6d87781c3b8",
-    "singbox/bin/singbox-sub": "1409fefd535d131ed9a63ac71a378e8b333e399fa0613a5b46c7c9c90c1ee43e",
+    "singbox/bin/singbox-sub": "6ada67ec66b069bf8e2293761622c575b2a08f1c63c33bae7e47526275e05183",
     "singbox/res/icon-singbox.png": "9b990d60cc70d713beacf6e5e072169d8e51d6c5f028c2568657a8ae393cf066",
     "singbox/rules/geoip-cn.srs": "bc1a9eb66f9c6a0fe9fc5300cf5b5e885e0f9eadd7213b085b767a95d6af3d2a",
     "singbox/rules/geosite-cn.srs": "41e7997ca834deb004217894b3e2c2943b590adf2811cb77e443e775b20c2ec9",
@@ -124,7 +124,7 @@ def validate(path: str) -> None:
         version = archive.extractfile("singbox/version")
         if valid is None or valid.read().strip() != b"hnd":
             raise SystemExit(".valid must contain hnd")
-        if version is None or version.read().strip() != b"0.1.0":
+        if version is None or version.read().strip() != b"0.1.1":
             raise SystemExit("unexpected plugin version")
     print(f"OK: {path} ({len(regular)} files)")
 

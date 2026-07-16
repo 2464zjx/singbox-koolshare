@@ -1,13 +1,14 @@
 #!/bin/sh
 
-KSROOT="/koolshare"
-RUNTIME="/tmp/singbox-runtime"
+KSROOT=${KSROOT:-/koolshare}
+RUNTIME=${RUNTIME:-/tmp/singbox-runtime}
 ACTION_LOCK="${RUNTIME}/action.lock"
 ACTION_LOCK_HELD=0
 UNINSTALL_QUIESCED=0
 UNINSTALL_COMMITTED=0
 UNINSTALL_WAS_ENABLED=0
 CRU=
+DBUS=${DBUS:-}
 SCHEDULE_REMOVED=0
 OLD_AUTO_UPDATE=0
 OLD_UPDATE_HOUR=4
@@ -20,10 +21,13 @@ pick_exec() {
     return 1
 }
 
+[ -n "${DBUS}" ] || DBUS=$(pick_exec \
+    "${KSROOT}/bin/dbus" /usr/sbin/dbus /sbin/dbus /usr/bin/dbus /bin/dbus 2>/dev/null)
+
 refuse_uninstall() {
     printf '%s\n' "singbox: $1"
-    if [ "${UNINSTALL_QUIESCED}" = 1 ] && [ "${UNINSTALL_COMMITTED}" != 1 ] && [ -x "${KSROOT}/bin/dbus" ]; then
-        "${KSROOT}/bin/dbus" set "singbox_enable=${UNINSTALL_WAS_ENABLED}" >/dev/null 2>&1
+    if [ "${UNINSTALL_QUIESCED}" = 1 ] && [ "${UNINSTALL_COMMITTED}" != 1 ] && [ -x "${DBUS:-}" ]; then
+        "${DBUS}" set "singbox_enable=${UNINSTALL_WAS_ENABLED}" >/dev/null 2>&1
     fi
     restore_previous_schedule
     release_action_lock
@@ -98,24 +102,23 @@ fi
 
 printf '%s\n' "singbox: 正在先恢复直连，再卸载插件……"
 
+[ -x "${DBUS:-}" ] || refuse_uninstall "找不到 DBus 后端；为避免无法保存和恢复插件状态，本次卸载已中止。"
+
 acquire_action_lock || refuse_uninstall "订阅或 WebUI 操作正在执行；本次卸载安全中止，请稍后重试。"
 trap 'interrupt_uninstall' 1 2 15
-if [ -x "${KSROOT}/bin/dbus" ]; then
-    UNINSTALL_WAS_ENABLED=$("${KSROOT}/bin/dbus" get singbox_enable 2>/dev/null)
-    [ "${UNINSTALL_WAS_ENABLED}" = 1 ] || UNINSTALL_WAS_ENABLED=0
-    OLD_AUTO_UPDATE=$("${KSROOT}/bin/dbus" get singbox_auto_update 2>/dev/null)
-    [ "${OLD_AUTO_UPDATE}" = 1 ] || OLD_AUTO_UPDATE=0
-    OLD_UPDATE_HOUR=$("${KSROOT}/bin/dbus" get singbox_update_hour 2>/dev/null)
-fi
+UNINSTALL_WAS_ENABLED=$("${DBUS}" get singbox_enable 2>/dev/null)
+[ "${UNINSTALL_WAS_ENABLED}" = 1 ] || UNINSTALL_WAS_ENABLED=0
+OLD_AUTO_UPDATE=$("${DBUS}" get singbox_auto_update 2>/dev/null)
+[ "${OLD_AUTO_UPDATE}" = 1 ] || OLD_AUTO_UPDATE=0
+OLD_UPDATE_HOUR=$("${DBUS}" get singbox_update_hour 2>/dev/null)
 CRU=$(pick_exec /usr/sbin/cru /sbin/cru /usr/bin/cru /bin/cru 2>/dev/null)
 if [ -x "${CRU:-}" ]; then
     "${CRU}" d singbox_update >/dev/null 2>&1
     SCHEDULE_REMOVED=1
 fi
-if [ -x "${KSROOT}/bin/dbus" ]; then
-    UNINSTALL_QUIESCED=1
-    "${KSROOT}/bin/dbus" set singbox_enable=0 >/dev/null 2>&1
-fi
+UNINSTALL_QUIESCED=1
+"${DBUS}" set singbox_enable=0 >/dev/null 2>&1 || \
+    refuse_uninstall "无法先禁用插件；为避免卸载期间重新挂接代理规则，本次卸载已中止。"
 
 if [ -x "${KSROOT}/scripts/singbox_service.sh" ]; then
     if ! "${KSROOT}/scripts/singbox_service.sh" stop uninstall >/dev/null 2>&1; then
@@ -190,19 +193,16 @@ rm -rf "${KSROOT}/singbox" \
     /tmp/upload/singbox_nodes.json >/dev/null 2>&1
 
 # Keep validated nodes/configuration so reinstalling does not destroy user data.
-DBUS=$(pick_exec "${KSROOT}/bin/dbus" /usr/sbin/dbus /sbin/dbus /usr/bin/dbus /bin/dbus 2>/dev/null)
-if [ -x "${DBUS}" ]; then
-    for KEY in $("${DBUS}" list singbox_ 2>/dev/null | cut -d '=' -f 1)
-    do
-        "${DBUS}" remove "${KEY}" >/dev/null 2>&1
-    done
-    for KEY in version install name title description
-    do
-        "${DBUS}" remove "softcenter_module_singbox_${KEY}" >/dev/null 2>&1
-    done
-    "${DBUS}" remove sbx_sub_url_1 >/dev/null 2>&1
-    "${DBUS}" remove sbx_sub_url_2 >/dev/null 2>&1
-fi
+for KEY in $("${DBUS}" list singbox_ 2>/dev/null | cut -d '=' -f 1)
+do
+    "${DBUS}" remove "${KEY}" >/dev/null 2>&1
+done
+for KEY in version install name title description
+do
+    "${DBUS}" remove "softcenter_module_singbox_${KEY}" >/dev/null 2>&1
+done
+"${DBUS}" remove sbx_sub_url_1 >/dev/null 2>&1
+"${DBUS}" remove sbx_sub_url_2 >/dev/null 2>&1
 
 trap - 1 2 15
 release_action_lock

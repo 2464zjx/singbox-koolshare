@@ -142,7 +142,7 @@ SC_VERSION=$(dbus get softcenter_version 2>/dev/null)
 
 CORE_INFO=$("${DIR}/bin/sing-box" version 2>&1) || fail_install "ARM64 sing-box 核心无法在本机执行。"
 printf '%s\n' "${CORE_INFO}" | grep -q '^sing-box version 1\.13\.14$' || fail_install "核心版本不是已验证的 1.13.14。"
-"${DIR}/bin/singbox-sub" version 2>/dev/null | grep -q '^singbox-sub 0\.1\.0$' || fail_install "订阅转换器自检失败。"
+"${DIR}/bin/singbox-sub" version 2>/dev/null | grep -q '^singbox-sub 0\.1\.1$' || fail_install "订阅转换器自检失败。"
 
 for REQUIRED in \
     "${DIR}/scripts/singbox_base.sh" \
