@@ -5,8 +5,10 @@ from __future__ import annotations
 
 import argparse
 import hashlib
+import os
 from pathlib import Path, PurePosixPath
 import shutil
+import stat
 import tarfile
 
 
@@ -88,11 +90,17 @@ def copy_required(source: Path, target: Path) -> None:
     shutil.copy2(source, target)
 
 
+def remove_readonly_path(function, path: str, _error) -> None:
+    """Let repeated Windows release assembly remove copied read-only notices."""
+    os.chmod(path, stat.S_IREAD | stat.S_IWRITE)
+    function(path)
+
+
 def assemble(output: Path, core_source: Path, upstream_source: Path | None,
              security_report: Path | None) -> None:
     output = safe_output(output)
     if output.exists():
-        shutil.rmtree(output)
+        shutil.rmtree(output, onerror=remove_readonly_path)
     output.mkdir(parents=True)
 
     package = PROJECT_ROOT / "dist" / "singbox.tar.gz"
